@@ -1,24 +1,34 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import MemoContainer from './components/MemoContainer';
+import SideBar from './components/SideBar';
 
 function App() {
+  const [memos, setMomos] = useState([
+    {
+      title: 'Memo 1',
+      content: 'This is memo 1',
+      createdAt: 1767597890985, //시간
+      updatedAt: 1767597902914,
+    },
+    {
+      title: 'Memo 2',
+      content: 'This is memo 2',
+      createdAt: 1767597924957, //시간
+      updatedAt: 1767597932953,
+    },
+  ]);
+
+  const [selectMemoIndex, setSelectedMoemoIndex] = useState(0);
+  const setMemo = (newMemo: any) => {
+    memos[selectMemoIndex] = newMemo;
+    setMomos(memos);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <SideBar memos={memos} />
+      <MemoContainer memo={memos[selectMemoIndex]} setMemo={setMemo} />
     </div>
   );
 }
