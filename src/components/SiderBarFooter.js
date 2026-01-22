@@ -1,5 +1,3 @@
-function SideBarFooter({ memos }) {
-  return <div className="SideBarFooter">SideBarFooter</div>;
-}
+function SideBarFooter({ memos }) {}
 
 export default SideBarFooter;

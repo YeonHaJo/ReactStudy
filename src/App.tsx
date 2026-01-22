@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './App.css';
 import MemoContainer from './components/MemoContainer';
 import SideBar from './components/SideBar';
+import Study from './components/Study';
 
 function App() {
   const [memos, setMomos] = useState([
@@ -27,8 +28,9 @@ function App() {
 
   return (
     <div className="App">
-      <SideBar memos={memos} />
-      <MemoContainer memo={memos[selectMemoIndex]} setMemo={setMemo} />
+      {/*<SideBar memos={memos} />*/}
+      {/*<MemoContainer memo={memos[selectMemoIndex]} setMemo={setMemo} />*/}
+      <Study />
     </div>
   );
 }
