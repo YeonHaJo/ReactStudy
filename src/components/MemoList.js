@@ -1,10 +1,25 @@
-function MemoList({ memos }) {
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+function MemoList(props) {
   return (
-    <div>
-      {memos.map((memo, index) => (
-        <div key={index}>{memo.title}</div>
+    <>
+      {props.memoList.map((v, i) => (
+        <li key={i}>
+          <Link
+            to={`/detail/${i}`}
+            state={{ title: v.MNFC_NAME }}
+            style={{
+              textDecoration: 'none',
+              color: 'inherit',
+              display: 'block',
+            }}
+          >
+            {v.STOP_NAME}
+          </Link>
+        </li>
       ))}
-    </div>
+    </>
   );
 }
 
