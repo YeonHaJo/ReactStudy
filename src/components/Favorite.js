@@ -1,44 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import UseBusData from '../hooks/useBusData';
 
 function Favorite() {
   const navigate = useNavigate();
   const [favList, setFavList] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
-      );
-      const allData = response.data.slice(0, 20);
-      const filteredData = allData
-        .map((item, index) => {
-          return { ...item, originalIndex: index };
-        })
-        .filter((item) => {
-          const key = `favorite-${item.originalIndex}`;
-          const isFav = localStorage.getItem(key);
-          return isFav === 'true';
-        });
-      setFavList(filteredData);
-    } catch (error) {
-      console.log('에러발생', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { data: allData, loading } = UseBusData(
+    'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
+  );
 
   useEffect(() => {
-    fetchData();
+    if (!allData) return;
 
-    const timer = setInterval(() => {
-      console.log('30초 지났습니다 데이터를 새로 가져옵니다');
-      fetchData();
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+    const sliceData = allData.slice(0, 20);
+    const result = sliceData
+      .map((item, index) => {
+        return { ...item, originalIndex: index };
+      })
+      .filter((item) => {
+        const key = `favorite-${item.originalIndex}`;
+        const isFav = localStorage.getItem(key);
+        return isFav === 'true';
+      });
+    setFavList(result);
+  }, [allData]);
 
   return (
     <div className="container">
