@@ -2,8 +2,7 @@
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import UseBusData from '../hooks/useBusData';
-import { all } from 'axios';
-
+import { useFavorites } from '../context/FavoritesContext';
 function Favorite() {
   const navigate = useNavigate();
   // const [favList, setFavList] = useState([]);
@@ -11,22 +10,18 @@ function Favorite() {
   const { data: allData, loading } = UseBusData(
     'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
   );
+  const { favorites } = useFavorites();
 
   const favList = useMemo(() => {
     if (!allData) return [];
 
-    console.log(' 즐겨찾기 목록 계산중 ');
-    const slicedData = allData.slice(0, 10);
-    return slicedData
-      .map((item, index) => {
-        return { ...item, originalIndex: index };
-      })
+    return allData
+      .slice(0, 20)
+      .map((item, index) => ({ ...item, originalIndex: index }))
       .filter((item) => {
-        const key = `favorite-${item.originalIndex}`;
-        const isFav = localStorage.getItem(key);
-        return isFav === 'true';
+        return favorites.includes(`favorite-${item.originalIndex}`);
       });
-  }, [allData]);
+  }, [allData, favorites]);
 
   return (
     <div className="container">

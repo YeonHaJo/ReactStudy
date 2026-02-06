@@ -1,7 +1,9 @@
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
+import { useFavorites } from '../context/FavoritesContext';
 
 function Layout() {
+  const { favorites } = useFavorites();
   return (
     <div>
       <header style={headerStyle}>
@@ -13,7 +15,7 @@ function Layout() {
 
         <div className="menu">
           <Link to="/favorites" style={linkStyle}>
-            ⭐ 즐겨찾기
+            ⭐ 즐겨찾기({favorites.length})
           </Link>
         </div>
       </header>

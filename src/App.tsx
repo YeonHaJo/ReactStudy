@@ -5,16 +5,19 @@ import Study from './components/Study';
 import Detail from './components/Detail';
 import Favorite from './components/Favorite';
 import Layout from './components/Layout';
+import { FavoritesProvider } from './context/FavoritesContext';
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Study />} />
-        <Route path="/detail/:id" element={<Detail />} />
-        <Route path="/favorites" element={<Favorite />} />
-      </Route>
-    </Routes>
+    <FavoritesProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Study />} />
+          <Route path="/detail/:id" element={<Detail />} />
+          <Route path="/favorites" element={<Favorite />} />
+        </Route>
+      </Routes>
+    </FavoritesProvider>
   );
 }
 

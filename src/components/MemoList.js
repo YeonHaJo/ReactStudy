@@ -8,7 +8,7 @@ function MemoList(props) {
         <li key={i}>
           <Link
             to={`/detail/${i}`}
-            state={{ title: v.MNFC_NAME }}
+            state={{ data: v }}
             style={{
               textDecoration: 'none',
               color: 'inherit',
