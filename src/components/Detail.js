@@ -1,6 +1,8 @@
 import React from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
+import Favorite from './Favorite';
+import styled from 'styled-components';
 
 function Detail() {
   const navigate = useNavigate();
@@ -20,25 +22,14 @@ function Detail() {
 
   return (
     <div className="container">
+      {console.log(isFavorite)}
       <h3>🚌 정류장 상세 정보</h3>
       <div className="card">
         <h4>{data.STOP_NAME}</h4>
         <p>정류장 ID : {data.STOP_ID}</p>
-        <button
-          onClick={handleToggle}
-          style={{
-            backgroundColor: isFavorite ? '#FFD700' : '#ddd', // 켜지면 금색
-            color: isFavorite ? 'white' : 'black',
-            border: 'none',
-            padding: '10px 20px',
-            borderRadius: '5px',
-            cursor: 'pointer',
-            fontSize: '16px',
-            fontWeight: 'bold',
-          }}
-        >
+        <FavoriteButton active={isFavorite} onClick={handleToggle}>
           {isFavorite ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기 등록'}
-        </button>
+        </FavoriteButton>
       </div>
       <button onClick={() => navigate(-1)} style={{ marginTop: '20px' }}>
         목록으로
@@ -47,4 +38,30 @@ function Detail() {
   );
 }
 
+const FavoriteButton = styled.button`
+  /* 1. 기본 모양 */
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out; /* 부드럽게 색 변하기 */
+
+  background-color: ${(props) => (props.active ? '#FFD700' : '#E0E0E0')};
+  color: ${(props) => (props.active ? '#fff' : '#333')};
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: ${(props) => (props.active ? '#FFC107' : '#BDBDBD')};
+    transform: translateY(-2px); /* 살짝 위로 떠오르는 효과 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+`;
 export default Detail;

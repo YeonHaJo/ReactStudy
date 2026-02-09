@@ -12,7 +12,8 @@ function Study() {
   const [text, setTextValue] = useState('');
 
   const { data, loading } = useBusData(
-    'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
+    //'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
+    '/api/v1/bits/main-bit-info-manage-bitlist',
   );
 
   const memolist = data ? data.slice(0, 20) : [];
