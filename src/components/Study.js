@@ -1,10 +1,9 @@
 import React, { memo, useState, useEffect } from 'react';
 import axios from 'axios';
 import InputBox from './InputBox';
-import MemoList from './MemoList';
+import BusList from './BusList';
 import '../App.css';
 import { useNavigate } from 'react-router-dom';
-import UseBusData from '../hooks/useBusData';
 import useBusData from '../hooks/useBusData';
 
 function Study() {
@@ -13,20 +12,18 @@ function Study() {
 
   const { data, loading } = useBusData(
     //'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
-    '/api/v1/bits/main-bit-info-manage-bitlist',
+    //'/api/v1/bits/main-bit-info-manage-bitlist',
+    'http://localhost:5000/api/v1/bits',
   );
-
-  const memolist = data ? data.slice(0, 20) : [];
 
   const memoInput = () => {
     //   setMemoList([...memolist, text]);
     setTextValue('');
   };
 
-  const filterdList = memolist.filter((item) => {
+  const filterdList = data.filter((item) => {
     if (text === '') return true;
-    console.log(item.STOP_NAME.includes(text));
-    return item.STOP_NAME.includes(text);
+    return item.routeName && String(item.routeName).includes(text);
   });
 
   return (
@@ -39,17 +36,6 @@ function Study() {
           </div>
         ) : (
           <>
-            <button
-              onClick={() => navigate('/favorites')}
-              style={{
-                width: '100%',
-                marginBottom: '20px',
-                backgroundColor: '#FFD700', // 금색
-                color: 'black',
-              }}
-            >
-              ⭐ 즐겨찾기 모아보기
-            </button>
             <InputBox
               setTextValue={setTextValue}
               memoInput={memoInput}
@@ -57,7 +43,7 @@ function Study() {
             />
             <div>
               <ul>
-                <MemoList memoList={filterdList} />
+                <BusList memoList={filterdList} />
               </ul>
             </div>
           </>

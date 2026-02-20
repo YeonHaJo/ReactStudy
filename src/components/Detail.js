@@ -22,14 +22,22 @@ function Detail() {
 
   return (
     <div className="container">
-      {console.log(isFavorite)}
+      <FavoriteButton active={isFavorite} onClick={handleToggle}>
+        {isFavorite ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기 등록'}
+      </FavoriteButton>
       <h3>🚌 정류장 상세 정보</h3>
       <div className="card">
-        <h4>{data.STOP_NAME}</h4>
-        <p>정류장 ID : {data.STOP_ID}</p>
-        <FavoriteButton active={isFavorite} onClick={handleToggle}>
-          {isFavorite ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기 등록'}
-        </FavoriteButton>
+        <p>정류장 ID : {data.stationId}</p>
+        <h4>
+          첫번째 버스 위치 :{' '}
+          {data.stationNm1 ? data.stationNm1 : '다음 버스 없음'} / 남은 시간:{' '}
+          {data.predictTime1 ? data.predictTime1 + '분' : '다음 버스 없음'}
+        </h4>
+        <h4>
+          두번째 버스 위치 :{' '}
+          {data.stationNm2 ? data.stationNm2 : '다음 버스 없음'} / 남은 시간:{' '}
+          {data.predictTime2 ? data.predictTime2 + '분' : '다음 버스 없음'}
+        </h4>
       </div>
       <button onClick={() => navigate(-1)} style={{ marginTop: '20px' }}>
         목록으로

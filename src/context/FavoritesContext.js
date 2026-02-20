@@ -3,16 +3,17 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 const FavoritesContext = createContext();
 
 export function FavoritesProvider({ children }) {
+  console.log(children);
   const [favorites, setFavorites] = useState(() => {
     return Object.keys(localStorage).filter(
       (key) =>
-        key.startsWith('favorites-') && localStorage.getItem(key) === 'true',
+        key.startsWith('favorite-') && localStorage.getItem(key) === 'true',
     );
   });
 
   const toggleFavorite = (originalIndex) => {
     const key = `favorite-${originalIndex}`;
-
+    console.log('key=> ', key);
     setFavorites((prev) => {
       const isExisting = prev.includes(key);
       let newList;

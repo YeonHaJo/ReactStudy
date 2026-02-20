@@ -9,7 +9,8 @@ function Favorite() {
 
   const { data: allData, loading } = UseBusData(
     //'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
-    '/api/v1/bits/main-bit-info-manage-bitlist',
+    //'/api/v1/bits/main-bit-info-manage-bitlist',
+    'http://localhost:5000/api/v1/bits',
   );
   const { favorites } = useFavorites();
 
@@ -17,7 +18,6 @@ function Favorite() {
     if (!allData) return [];
 
     return allData
-      .slice(0, 20)
       .map((item, index) => ({ ...item, originalIndex: index }))
       .filter((item) => {
         return favorites.includes(`favorite-${item.originalIndex}`);
@@ -49,7 +49,7 @@ function Favorite() {
                     }}
                   >
                     <span style={{ marginRight: '10px' }}>⭐</span>
-                    {v.STOP_NAME || v}
+                    {v.routeName || v}
                   </Link>
                 </li>
               ))}
