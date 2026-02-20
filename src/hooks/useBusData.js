@@ -9,11 +9,10 @@ const useBusData = (url) => {
   const fetchData = async () => {
     try {
       const response = await axios.get(url);
-      //console.log(response.data);
+      //  console.log(response.data);
       setData(response.data);
-      //  console.log(`데이터 갱신 완료:${new Date().toLocaleTimeString()}`);
     } catch (err) {
-      console.log('에러발생', err);
+      // console.log('에러발생', err);
       setError(err);
     } finally {
       setLoading(false);
@@ -25,7 +24,7 @@ const useBusData = (url) => {
 
     const timer = setInterval(() => {
       fetchData();
-    }, 30000);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [url]);

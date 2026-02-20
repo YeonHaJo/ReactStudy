@@ -8,9 +8,7 @@ function Favorite() {
   // const [favList, setFavList] = useState([]);
 
   const { data: allData, loading } = UseBusData(
-    //'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
-    //'/api/v1/bits/main-bit-info-manage-bitlist',
-    'http://localhost:5000/api/v1/bits',
+    'http://localhost:5000/api/v2/BusRouteInfo',
   );
   const { favorites } = useFavorites();
 

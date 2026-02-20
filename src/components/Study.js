@@ -11,9 +11,7 @@ function Study() {
   const [text, setTextValue] = useState('');
 
   const { data, loading } = useBusData(
-    //'http://localhost:28080/api/v1/bits/main-bit-info-manage-bitlist',
-    //'/api/v1/bits/main-bit-info-manage-bitlist',
-    'http://localhost:5000/api/v1/bits',
+    'http://localhost:5000/api/v2/BusRouteInfo',
   );
 
   const memoInput = () => {
